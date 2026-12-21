@@ -1,0 +1,8 @@
+build/
+dist/
+nbproject/private/
+*.key
+*.pem
+*.jks
+*.p12
+*.keystore
