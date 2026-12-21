@@ -17,31 +17,25 @@ public class TaoMinhChungChuaBaoVe {
         CryptoPngService crypto = new CryptoPngService();
         TamperAndAiAnalyzer analyzer = new TamperAndAiAnalyzer();
 
-        // Lưu ra thư mục riêng trong user folder để không làm bẩn project/repo Git
         File outDir = new File(System.getProperty("user.home"), "MinhChung_ChuaBaoVe");
         outDir.mkdirs();
 
-        // 1. Tạo ảnh chữ ký mẫu 480x200 dạng PNG thường (chưa ký số)
         BufferedImage plainImg = analyzer.createSampleSignatureImage();
         File plainFile = new File(outDir, "chuky_chuaky.png");
         ImageIO.write(plainImg, "png", plainFile);
 
-        // 2. Sửa 1 điểm ảnh (+1 LSB) bằng đúng hàm của nhóm, lấy rawTamperedImage (không vòng tròn đỏ)
         TamperAndAiAnalyzer.LsbTamperResult lsbRes = analyzer.modifyOnePixelPlus1Lsb(plainImg);
         File lsbFile = new File(outDir, "chuky_chuaky_1px.png");
         ImageIO.write(lsbRes.rawTamperedImage, "png", lsbFile);
 
-        // 3. Lưu rồi đọc lại ảnh đã sửa (mô phỏng mở lại tệp PNG thường)
         BufferedImage reloadedImg = ImageIO.read(lsbFile);
         File reloadFile = new File(outDir, "chuky_chuaky_1px_luulai.png");
         ImageIO.write(reloadedImg, "png", reloadFile);
 
-        // 4. Cắt ảnh còn 80% (480x200 -> 384x160) bằng đúng hàm cropByRatio của nhóm
         BufferedImage cropImg = analyzer.cropByRatio(plainImg, 0.8);
         File cropFile = new File(outDir, "chuky_chuaky_crop80.png");
         ImageIO.write(cropImg, "png", cropFile);
 
-        // In 3 khung đối chiếu sẵn cho Hình 4.8, 4.9, 4.10
         System.out.println("=========================================================================");
         System.out.println("[HINH 4.8] CHUA BAO VE - SUA 1 DIEM ANH (+1 LSB tai ("
                 + lsbRes.x + "," + lsbRes.y + "): Blue " + lsbRes.oldBlue + " -> " + lsbRes.newBlue + ")");
