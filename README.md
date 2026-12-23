@@ -27,7 +27,6 @@ src/
 └── xacminhanhthat/
     ├── XacMinhAnhThat.java          # Lớp khởi chạy chính (main) trên Swing EDT
     ├── XacMinhAnh.java              # Giao diện JFrame gồm 3 tab chức năng
-    ├── XacMinhAnh.form              # Tệp form của NetBeans (giao diện được dựng bằng mã)
     ├── CryptoPngService.java        # Sinh khóa RSA-2048, băm SHA-256, ký/xác minh, đọc/ghi chunk tEXt
     ├── TamperAndAiAnalyzer.java     # Giả lập +1 LSB, Crop, phân tích heuristic & tạo ảnh mẫu
     └── TaoMinhChungChuaBaoVe.java   # Tiện ích tạo bộ ảnh PNG thường (chưa ký) để đối chứng
